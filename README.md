@@ -148,6 +148,3 @@ The JWT is stored in `localStorage` via `AuthContext` and automatically attached
 All contributions are welcome!
 
 ---
-
-## 📜 License
-MIT © 2026 Varad M.
