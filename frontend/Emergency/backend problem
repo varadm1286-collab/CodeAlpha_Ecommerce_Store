@@ -1,0 +1,11 @@
+✅ Backend is running cleanly now.
+
+What happened: The nodemon process I started earlier in this session was still holding port 5000, so starting another instance caused the EADDRINUSE conflict. Killing PID 36308 freed the port.
+
+Quick tip for the future — if this happens again, just run these two commands in your terminal:
+
+# Find the PID using port 5000
+netstat -ano | findstr :5000
+
+# Kill it (replace XXXXX with the PID shown)
+taskkill /PID XXXXX /F

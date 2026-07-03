@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply font-sans text-surface-900 antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-xl bg-brand-400 px-6 py-3 text-sm font-semibold text-surface-900 shadow-sm hover:bg-brand-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-400 transition-all duration-200 active:scale-95;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-xl bg-white px-6 py-3 text-sm font-semibold text-surface-900 shadow-sm ring-1 ring-inset ring-surface-200 hover:bg-surface-50 transition-all duration-200 active:scale-95;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center rounded-xl border border-brand-400 px-6 py-3 text-sm font-semibold text-brand-500 hover:bg-brand-400 hover:text-surface-900 transition-all duration-200 active:scale-95;
+  }
+  .card {
+    @apply rounded-2xl bg-white shadow-sm ring-1 ring-surface-200/50 transition-all duration-300 hover:shadow-md hover:ring-surface-200;
+  }
+  .input-field {
+    @apply block w-full rounded-xl border-0 py-3 text-surface-900 shadow-sm ring-1 ring-inset ring-surface-200 placeholder:text-surface-400 focus:ring-2 focus:ring-inset focus:ring-brand-500 sm:text-sm sm:leading-6 transition-shadow duration-200;
+  }
+}
+
+/* Glow effect for cart icon after typing */
+.glow-cart {
+  @apply transition-all duration-200;
+  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.8));
+}
+
+/* Hero cart slide animation */
+@keyframes cartSlide {
+  0% { transform: translateX(-150%); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+.cart-slide {
+  animation: cartSlide 2s ease-out forwards;
+}
+
+
+
+/* Unified speed‑lines (repeating‑linear‑gradient) */
+/* Unified speed‑lines (repeating‑linear‑gradient) */
+.speed-lines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.8),
+    rgba(255, 255, 255, 0.8) 10px,
+    transparent 10px,
+    transparent 20px
+  );
+  opacity: 0;
+  animation: unifiedLineMove 2s ease-out forwards;
+  pointer-events: none;
+}
+
+/* Override lineMove to work with unified speed‑lines */
+/* Keyframes specifically for unified speed‑lines */
+@keyframes unifiedLineMove {
+  0% {
+    opacity: 0;
+    transform: translateX(-200px);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(65%);
+  }
+}
+
+/* Hover replay – re‑trigger animations when hero is hovered */
+.group:hover .speed-lines {
+  animation: lineMove 2s ease-out forwards;
+}
+.group:hover .cart-slide {
+  animation: cartSlide 2s ease-out forwards;
+}
